@@ -1000,7 +1000,7 @@ body.lb-lock { overflow: hidden; }
 .hs-track .fig a { background: none; cursor: zoom-in; display: block; width: max-content; }
 .hs-track .fig img { height: clamp(260px, 32vw, 440px); width: auto; max-width: none; }
 .hs-track .fig:only-child img { height: clamp(320px, 40vw, 560px); }
-.hs-track .fig figcaption { max-width: none; width: 100%; }
+.hs-track .fig figcaption { max-width: none; width: 100%; min-width: 13em; }
 @media (max-width: 640px) { .hs-btns { display: none; } }
 
 /* Bullet points without backgrounds, site wide */
@@ -1038,7 +1038,7 @@ body.lb-lock { overflow: hidden; }
 @keyframes pageScroll { from { object-position: center top; } to { object-position: center bottom; } }
 /* Lightbox: tall captures open at readable width and scroll */
 .lb-stage.long { place-items: start center; overflow-y: auto; }
-.lb-stage.long img { max-height: none; width: min(1100px, 100%); }
+.lb-stage.long img { max-height: none; width: auto; max-width: min(1100px, 100%); }
 .lb-stage.long .lb-side { position: fixed; }
 
 @media (max-width: 640px) {
@@ -1116,3 +1116,17 @@ body.lb-lock { overflow: hidden; }
 .hs-track { align-items: start; }
 .hs-track .fig { align-content: start; }
 @media (max-width: 640px) { .hs-track .fig img { height: min(66vh, 520px); } .hs-track .fig:only-child img { height: min(60vh, 460px); } }
+
+/* Lightbox zoom: open as large as fits, then 100% on click */
+.cover:not(.art) { cursor: zoom-in; }
+.lb.zoomable .lb-stage img { cursor: zoom-in; }
+.lb-zoom { display: none; }
+.lb.zoomable .lb-zoom, .lb.zoomed .lb-zoom { display: inline-grid; }
+.lb.zoomed .lb-zoom { background: linear-gradient(135deg, #C42020, #4A0B10); }
+.lb-stage.zoom { place-items: start start; overflow: auto; overscroll-behavior: contain; }
+.lb-stage.zoom img { max-width: none; max-height: none; width: auto; margin: 0 auto; cursor: zoom-out; }
+.lb-stage.zoom .lb-side { position: fixed; }
+.lb { grid-template-columns: minmax(0, 1fr); }
+.lb-bar { min-width: 0; }
+.lb-cap { min-width: 0; }
+@media (max-width: 720px) { .lb-bar { gap: 8px; padding: 12px 12px 22px; } .lb-bar .lb-btn { width: 44px; height: 44px; flex: none; } .lb-bar .count { min-width: 44px; } .lb-cap { flex: 1; font-size: var(--fs-caption); } }

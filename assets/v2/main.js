@@ -501,7 +501,7 @@
   if (egg) { egg.addEventListener("mouseenter", crossPath); egg.addEventListener("focus", crossPath); egg.addEventListener("click", crossPath); }
 
   /* ---------- "View" cursor ---------- */
-  const viewTargets = $$(".project[href], .fig a, .portrait, .next");
+  const viewTargets = $$(".project[href], .fig a, .portrait, .next, .cover:not(.art)");
   if (fine && !reduce && viewTargets.length) {
     const vc = document.createElement("div");
     vc.className = "view-cursor"; vc.setAttribute("aria-hidden", "true"); vc.textContent = "View";
@@ -527,22 +527,49 @@
 
   /* ---------- Lightbox: view pictures, go back and forth ---------- */
   const lbItems = [];
-  $$(".fig a").forEach((a) => { const img = $("img", a); if (img) lbItems.push({ trigger: a, src: a.getAttribute("href") || img.src, alt: img.alt, cap: ($("figcaption", a.parentElement) || {}).textContent || img.alt }); });
+  $$(".cover:not(.art)").forEach((c) => { const img = $("img", c); if (img) lbItems.push({ trigger: c, src: img.src, alt: img.alt, cap: img.alt }); });
+  $$(".fig a").forEach((a) => { const img = $("img", a); if (img) lbItems.push({ trigger: a, src: a.getAttribute("href") || img.src, alt: img.alt, cap: ($("figcaption", a.parentElement) || {}).textContent || img.alt, diagram: !!a.closest(".hscroll") }); });
   $$(".portrait").forEach((p) => { const img = $("img", p); if (img) lbItems.push({ trigger: p, src: img.src, alt: img.alt, cap: img.alt }); });
   if (lbItems.length) {
     const icon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
     const lb = document.createElement("div");
     lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Image preview");
-    lb.innerHTML = `<div class="lb-stage"><img alt=""><button class="lb-btn lb-side lb-prev" type="button" aria-label="Previous image">${icon("M15 18l-6-6 6-6")}</button><button class="lb-btn lb-side lb-next" type="button" aria-label="Next image">${icon("M9 18l6-6-6-6")}</button><button class="lb-btn lb-close" type="button" aria-label="Close preview">${icon("M18 6L6 18M6 6l12 12")}</button></div><div class="lb-bar"><button class="lb-btn lb-prev" type="button" aria-label="Previous image">${icon("M15 18l-6-6 6-6")}</button><span class="count"></span><span class="lb-cap"></span><button class="lb-btn lb-next" type="button" aria-label="Next image">${icon("M9 18l6-6-6-6")}</button></div>`;
+    lb.innerHTML = `<div class="lb-stage"><img alt=""><button class="lb-btn lb-side lb-prev" type="button" aria-label="Previous image">${icon("M15 18l-6-6 6-6")}</button><button class="lb-btn lb-side lb-next" type="button" aria-label="Next image">${icon("M9 18l6-6-6-6")}</button><button class="lb-btn lb-close" type="button" aria-label="Close preview">${icon("M18 6L6 18M6 6l12 12")}</button></div><div class="lb-bar"><button class="lb-btn lb-prev" type="button" aria-label="Previous image">${icon("M15 18l-6-6 6-6")}</button><span class="count"></span><span class="lb-cap"></span><button class="lb-btn lb-zoom" type="button" aria-label="Zoom to full size" aria-pressed="false">${icon("M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM20 20l-4.2-4.2M11 8v6M8 11h6")}</button><button class="lb-btn lb-next" type="button" aria-label="Next image">${icon("M9 18l6-6-6-6")}</button></div>`;
     document.body.appendChild(lb);
     const lbImg = $(".lb-stage img", lb), lbCount = $(".count", lb), lbCap = $(".lb-cap", lb);
     let cur = 0, lastFocus = null;
+    const lbStage = $(".lb-stage", lb), zoomBtn = $(".lb-zoom", lb);
+    const setZoom = (on, cx, cy) => {
+      if (on && !lb.classList.contains("zoomable")) return;
+      const r = lbImg.getBoundingClientRect();
+      const rx = cx === undefined ? 0.5 : (cx - r.left) / r.width, ry = cy === undefined ? 0 : (cy - r.top) / r.height;
+      lbStage.classList.toggle("zoom", on);
+      lb.classList.toggle("zoomed", on);
+      zoomBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      zoomBtn.setAttribute("aria-label", on ? "Fit to screen" : "Zoom to full size");
+      if (on) {
+        const sr = lbStage.getBoundingClientRect(), nr = lbImg.getBoundingClientRect();
+        const px = cx === undefined ? sr.left + sr.width / 2 : cx, py = cy === undefined ? sr.top + 80 : cy;
+        lbStage.scrollLeft += (nr.left + rx * nr.width) - px;
+        lbStage.scrollTop += (nr.top + ry * nr.height) - py;
+      }
+    };
+    lbImg.addEventListener("click", (e) => { e.stopPropagation(); setZoom(!lbStage.classList.contains("zoom"), e.clientX, e.clientY); });
+    zoomBtn.addEventListener("click", () => setZoom(!lbStage.classList.contains("zoom")));
     const showLb = (i) => {
       cur = (i + lbItems.length) % lbItems.length;
       const it = lbItems[cur];
       lbImg.classList.remove("ready");
       const stage = lbImg.parentElement;
-      const fit = () => { stage.classList.toggle("long", lbImg.naturalHeight > lbImg.naturalWidth * 1.6); stage.scrollTop = 0; };
+      setZoom(false);
+      const fit = () => {
+        const nw = lbImg.naturalWidth || 1, nh = lbImg.naturalHeight || 1;
+        const cs = getComputedStyle(stage), aw = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        const fitScale = Math.min(aw / nw, (window.innerHeight - 170) / nh, 1);
+        stage.classList.toggle("long", nh > nw * 1.6 || fitScale < 0.8);
+        stage.scrollTop = 0; stage.scrollLeft = 0;
+        requestAnimationFrame(() => lb.classList.toggle("zoomable", lbImg.getBoundingClientRect().width < nw * 0.92));
+      };
       lbImg.onload = () => { fit(); lbImg.classList.add("ready"); };
       lbImg.src = it.src; lbImg.alt = it.alt || "";
       if (lbImg.complete) { fit(); lbImg.classList.add("ready"); }
@@ -562,14 +589,14 @@
     lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("lb-stage")) closeLb(); });
     document.addEventListener("keydown", (e) => {
       if (!lb.classList.contains("open")) return;
-      if (e.key === "Escape") closeLb();
+      if (e.key === "Escape") { if (lbStage.classList.contains("zoom")) setZoom(false); else closeLb(); }
       if (e.key === "ArrowRight") showLb(cur + 1);
       if (e.key === "ArrowLeft") showLb(cur - 1);
       if (e.key === "Tab") { const f = $$("button", lb); const i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
     });
     let sx = null;
     lb.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
-    lb.addEventListener("touchend", (e) => { if (sx === null) return; const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) showLb(cur + (d < 0 ? 1 : -1)); sx = null; });
+    lb.addEventListener("touchend", (e) => { if (sx === null || lbStage.classList.contains("zoom")) { sx = null; return; } const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) showLb(cur + (d < 0 ? 1 : -1)); sx = null; });
   }
 
   /* ---- Outside work: stacked cards ---- */
