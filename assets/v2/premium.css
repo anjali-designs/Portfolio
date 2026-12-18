@@ -68,3 +68,52 @@ html { background: #0B0707; }
 .btn.primary:hover::after, .nav .nav-resume:hover::after { transform: translateX(120%); }
 /* ---------- Cat corner: the paw sits bottom left ---------- */
 .cat-toggle { right: auto; left: 20px; }
+
+/* ---------- Calmer sizes: next project card, Homeward card, Know more about me ---------- */
+.next { padding: clamp(18px, 2vw, 28px); gap: clamp(24px, 3vw, 48px); }
+.next > div { gap: 10px; padding-left: clamp(4px, 1.4vw, 20px); }
+.next h2 { font-size: clamp(28px, 2.6vw, 38px); }
+@media (min-width: 801px) { .next { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); } }
+@media (min-width: 801px) { .project-wide { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); } }
+.project-wide h3 { font-size: clamp(26px, 2.4vw, 34px); }
+.project-wide .info { gap: 12px; }
+.know { padding: clamp(32px, 4vw, 56px) clamp(24px, 4.4vw, 64px); gap: 22px; }
+.know h2 { font-size: clamp(30px, 3vw, 44px); margin-bottom: 0; }
+.know-cols h3 { font-size: clamp(19px, 1.5vw, 22px); }
+.know-cols p { font-size: var(--fs-body); }
+
+/* the walking cat is posed from script now: no swinging stick legs, and the crosser keeps an even pace */
+.cat .s-walk .leg, .crosser .leg { animation: none; }
+.crosser { animation: none; }
+
+/* ---------- The cat: gold eyes, tipping over onto her back, and getting up again ---------- */
+.cat .iris, .crosser .iris { fill: #F4C24F; stroke: #C88A1F; stroke-width: .6; }
+.cat .pupil, .crosser .pupil { fill: #070404; transition: transform .12s; }
+.cat.night .pupil, .crosser.night .pupil { display: block; }
+.cat svg, .crosser svg { filter: drop-shadow(0 0 .6px rgba(244, 236, 233, .3)) drop-shadow(0 8px 16px rgba(255, 74, 61, .28)); }
+/* rolling over: like a soft ball, she tips sideways, flops onto her back with a squish, and settles */
+.cat.belly .s-belly .roll { transform-box: view-box; transform-origin: 64px 74px; animation: rollOver .9s cubic-bezier(.5, 0, .3, 1) both; }
+@keyframes rollOver {
+  0% { transform: rotate(84deg) translateY(-3px); }
+  46% { transform: rotate(-9deg) translateY(1px) scale(1.05, .92); }
+  63% { transform: rotate(5deg) scale(.98, 1.03); }
+  80% { transform: rotate(-2deg); }
+  100% { transform: none; }
+}
+.cat.belly .cat-body { animation: wiggle 2.4s ease-in-out .9s infinite; }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-2.5deg) translateX(-1px); } 65% { transform: rotate(2deg) translateX(1px); } }
+.cat .pu { transform-box: fill-box; transform-origin: 50% 100%; }
+.cat .pu.a { animation: paddle .55s ease-in-out .8s infinite alternate; }
+.cat .pu.b { animation: paddle .55s ease-in-out 1.07s infinite alternate; }
+.cat .beans { animation: none; }
+/* getting up: she tips back up onto her paws and bounces a little */
+.cat.getup .cat-body { transform-origin: 50% 96%; animation: getUp .65s cubic-bezier(.3, .7, .3, 1); }
+.cat.left.getup .cat-body { animation-name: getUpL; }
+@keyframes getUp { 0% { transform: rotate(-78deg); } 60% { transform: rotate(7deg) scale(1.03, .96); } 82% { transform: rotate(-2deg); } 100% { transform: none; } }
+@keyframes getUpL { 0% { transform: rotate(78deg); } 60% { transform: rotate(-7deg) scale(1.03, .96); } 82% { transform: rotate(2deg); } 100% { transform: none; } }
+.cat .breathe { animation-duration: 3.6s; }
+/* leaping: a crouch, up in an arc, and a soft squash on landing */
+.cat.leap .cat-body { transform-origin: 50% 92%; animation: leap .56s cubic-bezier(.3, .6, .4, 1); }
+.cat.left.leap .cat-body { animation-name: leapL; }
+@keyframes leap { 0% { transform: none; } 14% { transform: translateY(2px) scale(1.06, .9); } 48% { transform: translateY(-36px) rotate(-7deg) scale(.96, 1.05); } 84% { transform: translateY(0) scale(1.07, .9); } 100% { transform: none; } }
+@keyframes leapL { 0% { transform: none; } 14% { transform: translateY(2px) scale(1.06, .9); } 48% { transform: translateY(-36px) rotate(7deg) scale(.96, 1.05); } 84% { transform: translateY(0) scale(1.07, .9); } 100% { transform: none; } }
