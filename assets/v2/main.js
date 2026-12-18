@@ -3,7 +3,7 @@
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const SITE = "https://anjalidesigns.netlify.app/assets/";
+  const SITE = "assets/";
 
   /* ---------- Toast ---------- */
   const toast = document.createElement("div");
@@ -194,7 +194,12 @@
   document.body.appendChild(glowDefs);
   const isNight = () => { const h = new Date().getHours(); return h >= 18 || h < 6; };
   let cat = null, catOn = store.get("ap-cat") !== "off";
-  const cs = { x: 80, y: window.innerHeight - 140, mode: "sit", rest: "sit", belly: 0, nextWander: Date.now() + 25000 + Math.random() * 20000, left: false, last: Date.now(), petting: false, override: null, pets: 0, hopLock: false };
+  /* opening: she sits in the middle and says hi, then goes about her day. On other pages she keeps her place. */
+  const opening = document.documentElement.classList.contains("gate-on");
+  let at = null; try { at = JSON.parse(sessionStorage.getItem("ap-cat-at")); } catch { }
+  if (opening) at = [window.innerWidth / 2 - (touchMode ? 48 : 60), window.innerHeight / 2 - 32];
+  window.addEventListener("pagehide", () => { try { sessionStorage.setItem("ap-cat-at", JSON.stringify([cs.x, cs.y])); } catch { } });
+  const cs = { x: at ? at[0] : 80, y: at ? Math.min(at[1], window.innerHeight - 80) : window.innerHeight - 140, mode: "sit", rest: "sit", belly: 0, nextWander: Date.now() + 25000 + Math.random() * 20000, left: false, last: Date.now(), petting: false, override: null, pets: 0, hopLock: false };
 
   const heartPath = "M12 21s-7-4.4-9.3-8.6C1 9 3 5.5 6.5 5.5c2 0 3.3 1 4.1 2.3.8-1.3 2.1-2.3 4.1-2.3 3.5 0 5.5 3.5 3.8 6.9C19 16.6 12 21 12 21z";
   const walkSVG = `
@@ -288,10 +293,11 @@
       </div></div>
       <div class="hearts">${[0, 1, 2].map(() => `<svg viewBox="0 0 24 24"><path d="${heartPath}" fill="#FF4A3D"/></svg>`).join("")}</div>`;
     document.body.appendChild(cat);
+    if (opening) { cs.override = { x: cs.x, y: cs.y, until: Date.now() + 2100 }; cat.style.transform = `translate3d(${cs.x}px, ${cs.y}px, 0)`; }
     if (touchMode) {
       cat.classList.add("touch");
-      cs.x = 8; cs.y = window.innerHeight - 78;
-      cs.rest = "sleep"; cs.nextPose = Date.now() + 9000; cs.nextWander = Date.now() + 18000 + Math.random() * 15000;
+      if (!opening) { cs.x = 8; cs.y = window.innerHeight - 78; }
+      cs.rest = opening ? "sit" : "sleep"; cs.nextPose = Date.now() + 9000; cs.nextWander = Date.now() + 18000 + Math.random() * 15000;
       /* tap to pet, double tap for belly rubs */
       let lastTap = 0;
       cat.addEventListener("touchstart", () => {
@@ -404,6 +410,7 @@
       let tx, ty;
       const onBelly = now < cs.belly;
       if (!onBelly && cat.classList.contains("purr") && !cs.petting) cat.classList.remove("purr");
+
       /* now and then she stops following and wanders off to sit somewhere */
       if (!cs.override && !onBelly && !cs.petting && now > cs.nextWander) {
         cs.override = touchMode

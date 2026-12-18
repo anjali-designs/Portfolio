@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homeward, a case study by Anjali Pramanik</title>
+  <meta name="description" content="Homeward is a self-initiated healthcare case study: a live discharge tracker for families and a faster checklist for the hospital billing desk.">
+  <meta property="og:title" content="Homeward, a case study by Anjali Pramanik">
+  <meta property="og:description" content="A calmer hospital discharge day, for the family waiting and the billing desk they’re waiting on.">
+  <meta property="og:image" content="https://anjalidesigns.netlify.app/assets/Homeward/cover-blur.webp">
+  <meta name="theme-color" content="#0B0707">
+  <link rel="icon" href="assets/v2/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@300..700&display=swap">
+  <link rel="stylesheet" href="assets/v2/style.css?v=3600">
+  <link rel="stylesheet" href="assets/v2/premium.css?v=3600">
+  <script src="assets/v2/transitions.js?v=3600"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="logo" href="index.html" aria-label="Anjali Pramanik, home">
+        <svg viewBox="0 0 46 34" aria-hidden="true">
+          <path class="ear ear-l" d="M6 14 L9 2 L16 11 Z" fill="#FF4A3D"/>
+          <path class="ear ear-r" d="M30 11 L37 2 L40 14 Z" fill="#FF4A3D"/>
+          <text x="23" y="31" text-anchor="middle" font-size="22" fill="#F4ECE9">AP</text>
+        </svg>
+      </a>
+      <a href="index.html">Home</a>
+      <a href="index.html#work">Work</a>
+      <a href="me.html">Me</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <button class="mail" type="button" data-copy="anjali.p.designs@gmail.com" aria-label="Copy email anjali.p.designs@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <span class="addr">anjali.p.designs@gmail.com</span>
+        <span class="copied">Copied, the cat will deliver it</span>
+      </button>
+      <a class="nav-resume" href="assets/Anjali_Pramanik_Resume.pdf" download="Anjali_Pramanik_Resume.pdf" aria-label="Download my resume (PDF)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+        <span>Resume</span>
+      </a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back rise" href="index.html#passion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Passion projects</a>
+        <h1 class="rise" style="--d:.08s">Homeward</h1>
+        <p class="lead rise" style="--d:.18s">A calmer hospital discharge day, for the family waiting and the billing desk they’re waiting on.</p>
+        <dl class="summary rise" style="--d:.26s"><div><dt>Role</dt><dd>Solo: research, service design, IA, wireframes, UI, design system, prototype</dd></div><div><dt>Platform</dt><dd>Mobile web link for families, desktop web for the billing desk</dd></div><div><dt>Scope</dt><dd>35 high-fidelity screens, a design system and a clickable prototype</dd></div><div><dt>Status</dt><dd>Self-initiated concept, not yet tested in a hospital</dd></div></dl>
+        <div id="cover" class="cover rise" style="--d:.34s"><img src="assets/Homeward/cover-blur.webp" width="2400" height="1350" alt="Three Homeward screens: waiting on the insurer, the discharge tracker and the gate pass"></div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="cs-block"><h2 class="reveal">The problem</h2><div class="cs-body"><p class="reveal">The doctor says you can go home. Then the family waits for the final bill, the insurer’s approval and the discharge papers. All of it happens out of sight, so someone keeps walking to the billing desk to ask the same question.</p><div class="stats stats-even"><div class="stat reveal" style="--d:0s"><span>People with a claim who waited 6 to 48 hours to be discharged</span><b>6 in 10</b><small>LocalCircles, Jan 2025</small></div><div class="stat reveal" style="--d:0.07s"><span>Said their claim was processed instantly at discharge</span><b>8%</b><small>LocalCircles, Jan 2025</small></div><div class="stat reveal" style="--d:0.14s"><span>Hours of a 12-hour delay that are on the hospital’s side, says a Mumbai cardiac surgeon</span><b>8 of 12</b><small>Mint, June 2024</small></div></div><p class="reveal"><strong>The goal:</strong> cut the time between the doctor’s sign-off and leaving, and make the remaining wait clear.</p></div></section>
+      <section class="cs-block"><h2 class="reveal">Research</h2><div class="cs-body"><p class="reveal">I had no access to hospital staff, so I combined four sources.</p><ul class="points reveal"><li><strong>A short survey.</strong> Three people who had been through a recent hospital stay in Mumbai, Hyderabad and Chandigarh.</li><li><strong>A doctor.</strong> For the clinical side of discharge.</li><li><strong>Published data.</strong> LocalCircles and Pristyn Care surveys, news reports and the IRDAI rules.</li><li><strong>Existing products.</strong> Hospital dashboards, insurer apps and the national claims exchange (NHCX).</li></ul><p class="reveal">Three responses is a small sample. The published surveys show how big the problem is, and the responses show how it feels.</p></div></section>
+      <section class="cs-block"><h2 class="reveal">What I learned</h2><div class="cs-body"><ul class="points reveal"><li><strong>People want rules they can trust, not only speed.</strong> One person asked for clarity on rules three times.</li><li><strong>The insurer isn’t always the delay.</strong> In Hyderabad, billing was instant, but the discharge document took the longest.</li><li><strong>Families want to see the day as it happens.</strong> They asked for live updates on billing and treatment, and a schedule for the day.</li><li><strong>The family ends up coordinating the hospital.</strong> They carry messages, bills and papers between teams.</li></ul><p class="quote-sm reveal">“The hospital said one thing but then later reverted on its own words.” Survey response, Mumbai</p><p class="reveal"><strong>What changed my direction:</strong> the doctor told me discharge is easy, because there are counsellors at the desk. The data said most people wait for hours. Both can be true. So I stopped trying to replace the desk and designed to make it faster.</p></div></section>
+      <section class="cs-block"><h2 class="reveal">Key decisions</h2><div class="cs-body"><ul class="points reveal"><li><strong>A web link, not an app.</strong> Nobody installs an app for a 4-day stay. The hospital sends a link, and a code opens it. <em class="why">Trade-off: no push notifications.</em></li><li><strong>Every step says who holds it.</strong> Doctor, billing desk or insurer, so families know what they’re waiting for. <em class="why">Trade-off: it depends on the desk updating each step.</em></li><li><strong>One tap at the desk moves the family’s tracker.</strong> Staff mark steps they already do, and nobody types anything twice. <em class="why">Trade-off: it’s less fresh than full automation, but needs no hospital IT integration to start.</em></li><li><strong>Prepare the file the night before.</strong> A “tomorrow” list helps the desk send the insurer a complete file earlier. <em class="why">Trade-off: it adds some work to the evening before.</em></li><li><strong>A rules hub with history.</strong> Each rule shows its source, what it means in rupees and when it changed. <em class="why">Trade-off: one more section to learn.</em></li><li><strong>One share button, not a Family tab.</strong> I designed the tab, then removed it, because families already use WhatsApp. <em class="why">Trade-off: less control over who sees what, so bill details stay off by default.</em></li></ul></div></section>
+      <section class="cs-block"><h2 class="reveal">How it works</h2><div class="cs-body"><ul class="points reveal"><li><strong>The day before:</strong> the desk prepares the file, and the family sees that discharge is likely tomorrow.</li><li><strong>Discharge day:</strong> the doctor signs off, the bill is prepared, the insurer approves, the family pays and the gate pass is issued. Each desk update shows up on the family’s tracker.</li><li><strong>Going home:</strong> receipts and papers are saved, with a plan for the first week.</li></ul></div></section>
+      <div class="hs-head"><div class="gallery-head"><h2 class="reveal">Final screens</h2><p class="lead reveal">One discharge day, from sign-off to gate pass. Scroll across, or click a screen to preview it. All names, amounts and times are sample data.</p></div><div class="hs-btns"><button class="hs-btn hs-prev" type="button" aria-label="Scroll left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="hs-btn hs-next" type="button" aria-label="Scroll right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div></div><div class="hscroll phones reveal"><div class="hs-track"><figure class="fig"><a href="assets/Homeward/tracker.webp" target="_blank" rel="noopener" aria-label="Preview: About 2 hours to go"><img src="assets/Homeward/tracker.webp" alt="Discharge tracker: final bill being prepared, about 2 hours to go" loading="lazy"></a><figcaption><strong>About 2 hours to go.</strong> <span>The current step, who has it and whether the family needs to do anything.</span></figcaption></figure><figure class="fig"><a href="assets/Homeward/waiting-insurer.webp" target="_blank" rel="noopener" aria-label="Preview: Waiting on the insurer"><img src="assets/Homeward/waiting-insurer.webp" alt="Discharge tracker: waiting for insurance approval, with a 3-hour clock" loading="lazy"></a><figcaption><strong>Waiting on the insurer.</strong> <span>A 3-hour clock, based on the IRDAI rule. After that, extra charges are on the insurer, and the screen says so.</span></figcaption></figure><figure class="fig"><a href="assets/Homeward/billing-desk.webp" target="_blank" rel="noopener" aria-label="Preview: The billing desk"><img src="assets/Homeward/billing-desk.webp" alt="Billing desk view with a checklist of steps and a Mark approval received button" loading="lazy"></a><figcaption><strong>The billing desk.</strong> <span>One patient, a short list of steps and one button to update the family.</span></figcaption></figure><figure class="fig"><a href="assets/Homeward/ready-to-pay.webp" target="_blank" rel="noopener" aria-label="Preview: Ready to pay"><img src="assets/Homeward/ready-to-pay.webp" alt="Discharge tracker: insurer approved, ready to pay 14,800 rupees" loading="lazy"></a><figcaption><strong>Ready to pay.</strong> <span>The insurer has approved, and the amount is clear.</span></figcaption></figure><figure class="fig"><a href="assets/Homeward/final-bill.webp" target="_blank" rel="noopener" aria-label="Preview: The bill explains itself"><img src="assets/Homeward/final-bill.webp" alt="Final bill with a breakdown of what the family pays and why" loading="lazy"></a><figcaption><strong>The bill explains itself.</strong> <span>Why you pay ₹14,800: ₹3,600 for items the policy doesn’t cover, plus an ₹11,200 co-pay.</span></figcaption></figure><figure class="fig"><a href="assets/Homeward/gate-pass.webp" target="_blank" rel="noopener" aria-label="Preview: You’re free to go home"><img src="assets/Homeward/gate-pass.webp" alt="Gate pass screen after payment" loading="lazy"></a><figcaption><strong>You’re free to go home.</strong> <span>The gate pass, receipt and discharge papers in one place.</span></figcaption></figure><figure class="fig"><a href="assets/Homeward/claim-rejected.webp" target="_blank" rel="noopener" aria-label="Preview: When a claim is rejected"><img src="assets/Homeward/claim-rejected.webp" alt="Cashless claim not approved, with the next steps listed" loading="lazy"></a><figcaption><strong>When a claim is rejected.</strong> <span>The reason, what to pay and how to claim it back. There’s always a next step.</span></figcaption></figure></div></div>
+      <section class="cs-block"><h2 class="reveal">Design system</h2><div class="cs-body"><p class="reveal">The interface is calm because the day isn’t.</p><div class="swatches reveal"><div><i style="background:#0F6E6E"></i><b>Teal</b><span>Actions</span></div><div><i style="background:#6E240B"></i><b>Rust</b><span>The path home</span></div><div><i style="background:#9A5B00"></i><b>Amber</b><span>Waiting</span></div><div><i style="background:#C62828"></i><b>Red</b><span>Real problems</span></div></div><ul class="points reveal"><li><strong>Colour.</strong> Teal for actions, rust for the path home, amber for waiting and red only for real problems. Text colours meet WCAG AA contrast.</li><li><strong>Type.</strong> Source Serif 4 for headlines and Noto Sans for everything else, because it also supports Hindi, Kannada, Tamil and Bengali. Body text stays at 16 px for older family members.</li><li><strong>Motion.</strong> When a step is done, the circle fills, the tick draws and the line moves to the next step. Things only move when something has changed.</li></ul></div></section>
+      <section class="cs-block"><h2 class="reveal">How I’d test it</h2><div class="cs-body"><p class="reveal">Homeward is still a concept. I’d start with a two-week pilot on one ward to check three things.</p><ul class="points reveal"><li><strong>Do families check the link instead of walking to the desk?</strong> Measure desk visits per discharge.</li><li><strong>Does the desk update steps as they happen?</strong> Measure how many are updated within 5 minutes.</li><li><strong>Does seeing costs early calm people or worry them?</strong> Compare payment disputes with and without the estimate.</li></ul><p class="reveal">The desk’s workload must not go up.</p></div></section>
+      <section class="cs-block"><h2 class="reveal">What I took away</h2><div class="cs-body"><p class="reveal">The doctor and the data disagreed, and both were right. The better design came from taking both seriously. If I did this again, I’d speak to billing desk staff much earlier, because most of the wait sits on their side.</p></div></section>
+      
+      <a class="next reveal" href="lumi.html">
+        <div><span>Next project</span><h2>Lumi</h2><span class="link-arrow">See the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div>
+        <div class="shot"><img src="assets/v2/img/thumbs/lumi.webp" alt="Lumi contributor dashboard" loading="lazy"></div>
+      </a>
+    </div>
+  </main>
+
+  <section class="contact" aria-label="Contact">
+    <div class="wrap">
+      <div class="reveal" style="display:grid; gap:16px">
+        <h2>Let’s build something together.</h2>
+        <p class="lead">Open to product designer roles in Bengaluru (hybrid) or remote. Email is the fastest way to reach me.</p>
+      </div>
+      <div class="contact-side reveal" style="--d:.1s">
+        <a class="big-mail" href="mailto:anjali.p.designs@gmail.com">anjali.p.designs@gmail.com</a>
+        <div class="socials">
+          <a href="tel:+917004689616">+91 70046 89616</a>
+          <a href="https://www.linkedin.com/in/anjalipramanik" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+          <a href="https://www.behance.net/uiuxanjali" target="_blank" rel="noopener"><svg class="ic ic-be" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4"/><text x="12" y="16.5" text-anchor="middle">Bē</text></svg>Behance</a>
+          <a href="assets/Anjali_Pramanik_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Anjali Pramanik</span>
+      <span>Designed by me, supervised by four cats</span>
+    </div>
+  </footer>
+
+  <script src="assets/v2/main.js?v=3600"></script>
+  <script src="assets/v2/premium.js?v=3600"></script>
+</body>
+</html>

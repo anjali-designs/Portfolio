@@ -1130,3 +1130,24 @@ body.lb-lock { overflow: hidden; }
 .lb-bar { min-width: 0; }
 .lb-cap { min-width: 0; }
 @media (max-width: 720px) { .lb-bar { gap: 8px; padding: 12px 12px 22px; } .lb-bar .lb-btn { width: 44px; height: 44px; flex: none; } .lb-bar .count { min-width: 44px; } .lb-cap { flex: 1; font-size: var(--fs-caption); } }
+
+/* ---------- Homeward ---------- */
+/* Wide passion project card: picture on the left, text on the right */
+.project-wide { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: 14px; }
+.project-wide .info { padding: 0 clamp(10px, 2vw, 32px) 0 0; gap: 14px; }
+.project-wide h3 { font-size: var(--fs-h2); letter-spacing: -0.03em; }
+@media (max-width: 800px) { .project-wide { grid-template-columns: 1fr; gap: 22px; padding: 14px 14px 30px; } .project-wide .info { padding: 0 10px; } }
+.stats-even .stat { grid-template-rows: 1fr auto auto; }
+/* Phone screens in a row */
+.phones .hs-track { gap: clamp(20px, 2.4vw, 36px); }
+.phones .fig img { height: clamp(460px, 44vw, 620px); }
+.phones .fig figcaption { display: grid; gap: 6px; line-height: 1.5; color: var(--muted); }
+.phones .fig figcaption strong { font-weight: 600; font-size: var(--fs-body); color: var(--bone); }
+@media (max-width: 640px) { .phones .hs-track .fig img { height: min(68vh, 520px); } }
+/* Colour roles, shown on Homeward's own background */
+.swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 24px; border-radius: 10px; background: #F3F8F7; color: #1F2A2E; }
+.swatches div { display: grid; gap: 2px; }
+.swatches i { height: 72px; border-radius: 8px; margin-bottom: 10px; }
+.swatches b { font-weight: 600; font-size: var(--fs-body); }
+.swatches span { font-size: var(--fs-caption); }
+@media (max-width: 640px) { .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
