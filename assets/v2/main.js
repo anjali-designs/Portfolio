@@ -18,6 +18,7 @@
     clearTimeout(toastT);
     toastT = setTimeout(() => toast.classList.remove("show"), ms);
   };
+  window.APsay = say;
 
   /* ---------- Hero: fit the 2560 x 1440 stage into the section ---------- */
   const hero = $("#hero");
@@ -184,7 +185,7 @@
     get: k => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { } },
   };
-  const catOK = !reduce;
+  const catOK = false; /* the cat lives in cat.js now */
   const touchMode = !fine;
   /* eyes glow only at night (visitor's local time) */
   const glowDefs = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -580,9 +581,7 @@
         await navigator.clipboard.writeText(email);
         btn.classList.add("is-copied");
         setTimeout(() => btn.classList.remove("is-copied"), 2200);
-        if (cat && catOn) {
-          const r = btn.getBoundingClientRect();
-          cs.override = { x: r.left + r.width / 2 - 60, y: r.bottom + 6, until: Date.now() + 2600 };
+        if (window.APCat && window.APCat.deliver(btn.getBoundingClientRect())) {
           say("Email copied. The cat will deliver it personally.");
         } else {
           say("Email copied.");
@@ -604,10 +603,9 @@
     logoClicks++;
     clearTimeout(logoT);
     logoT = setTimeout(() => { logoClicks = 0; }, 1500);
-    if (logoClicks >= 5 && cat) {
+    if (logoClicks >= 5 && window.APCat) {
       logoClicks = 0;
-      if (!catOn) { catOn = true; cat.classList.remove("off"); store.set("ap-cat", "on"); }
-      playOnce("spin", 1900);
+      window.APCat.showOff();
       say("You found the logo trick. The cat is showing off now.");
     }
   });
